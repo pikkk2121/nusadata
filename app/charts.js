@@ -82,12 +82,17 @@ export function lineChart(series, opts = {}) {
   return s;
 }
 
-/** Donut chart. series: [{name, value}] — values are percentages. */
+/** Donut chart. series: [{name, value}] — values are percentages.
+ *  opts.centre overrides the big centre number (default: the series total);
+ *  opts.centreLabel is the small subtitle under it, shown only when given —
+ *  each chart names its own total, so no chart is ever labelled "of GDP"
+ *  unless its slices really are shares of GDP. */
 export function donutChart(series, opts = {}) {
   const w = opts.w ?? 300, h = opts.h ?? 300;
   const cx = w / 2, cy = h / 2, r = 96, inner = 58;
   const colors = opts.colors ?? [TEAL, AMBER, '#7ba7a0', '#c9a86a', '#8a6d3b'];
   const total = series.reduce((a, d) => a + d.value, 0);
+  const centre = opts.centre ?? `${fmt(total, 1)}%`;
   let a0 = -Math.PI / 2;
   let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Donut chart" xmlns="http://www.w3.org/2000/svg"><title>Donut chart</title>`;
   series.forEach((d, i) => {
@@ -101,8 +106,10 @@ export function donutChart(series, opts = {}) {
     s += `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L ${xi1.toFixed(1)} ${yi1.toFixed(1)} A ${inner} ${inner} 0 ${large} 0 ${xi0.toFixed(1)} ${yi0.toFixed(1)} Z" fill="${colors[i % colors.length]}"/>`;
     a0 = a1;
   });
-  s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="26" font-weight="700" fill="${INK}">${fmt(total, 1)}%</text>`;
-  s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11" fill="${MUTED}">of GDP</text>`;
+  s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="26" font-weight="700" fill="${INK}">${centre}</text>`;
+  if (opts.centreLabel) {
+    s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11" fill="${MUTED}">${opts.centreLabel}</text>`;
+  }
   s += '</svg>';
   return s;
 }

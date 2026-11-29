@@ -11,43 +11,46 @@ export const META = {
 };
 
 export const HEADLINE = [
-  { id: 'pop', label: 'Population', value: '284.4M', detail: '4th most populous country in the world', year: '2025', source: 'BPS' },
+  { id: 'pop', label: 'Population', value: '287.2M', detail: '4th most populous country in the world', year: '2026', source: 'BPS' },
   { id: 'gdp', label: 'GDP (nominal)', value: 'US$1.45T', detail: 'Rp23,821 trillion · 16th largest economy', year: '2025', source: 'BPS / IMF' },
-  { id: 'growth', label: 'GDP growth', value: '5.11%', detail: 'Real growth, year on year', year: '2025', source: 'BPS' },
+  { id: 'growth', label: 'GDP growth', value: '5.47%', detail: 'Real growth, year on year, Q3', year: 'Q3 2026', source: 'BPS' },
   { id: 'gdppc', label: 'GDP per capita', value: 'US$5,083', detail: 'Rp83.7 million per person', year: '2025', source: 'BPS' },
-  { id: 'inflation', label: 'Inflation', value: '2.92%', detail: 'Consumer prices, year on year, December', year: '2025', source: 'BPS' },
-  { id: 'unemp', label: 'Unemployment', value: '4.85%', detail: 'Open unemployment rate (TPT)', year: 'Aug 2025', source: 'BPS' },
-  { id: 'poverty', label: 'Poverty rate', value: '8.47%', detail: 'About 24.1 million people', year: 'Mar 2025', source: 'BPS' },
+  { id: 'inflation', label: 'Inflation', value: '3.23%', detail: 'Consumer prices, year on year, October', year: 'Oct 2026', source: 'BPS' },
+  { id: 'unemp', label: 'Unemployment', value: '4.75%', detail: 'Open unemployment rate (TPT)', year: 'Aug 2026', source: 'BPS' },
+  { id: 'poverty', label: 'Poverty rate', value: '8.07%', detail: 'About 22.9 million people', year: 'Mar 2026', source: 'BPS' },
   { id: 'life', label: 'Life expectancy', value: '71.3 yrs', detail: 'At birth', year: '2024', source: 'World Bank' },
 ];
 
-// Real GDP growth, % per year (BPS)
+// Real GDP growth, % per year (BPS). Quarterly, year on year — the latest
+// full-year figure is 5.11% for 2025; 2026 quarters run through Q3.
 export const GROWTH = [
-  { year: 2019, value: 5.02 }, { year: 2020, value: -2.07 },
-  { year: 2021, value: 3.69 }, { year: 2022, value: 5.31 },
-  { year: 2023, value: 5.05 }, { year: 2024, value: 5.03 },
-  { year: 2025, value: 5.11 },
+  { year: 'Q1 ’25', value: 4.87 }, { year: 'Q2 ’25', value: 5.12 },
+  { year: 'Q3 ’25', value: 5.04 }, { year: 'Q4 ’25', value: 5.39 },
+  { year: 'Q1 ’26', value: 5.61 }, { year: 'Q2 ’26', value: 5.29 },
+  { year: 'Q3 ’26', value: 5.47 },
 ];
 
-// Consumer-price inflation, December year on year, % (BPS)
+// Consumer-price inflation, year on year, % by month (BPS)
 export const INFLATION = [
-  { year: 2021, value: 1.87 }, { year: 2022, value: 5.51 },
-  { year: 2023, value: 2.61 }, { year: 2024, value: 1.57 },
-  { year: 2025, value: 2.92 },
+  { year: 'Jan', value: 3.55 }, { year: 'Feb', value: 4.76 },
+  { year: 'Mar', value: 3.48 }, { year: 'Apr', value: 2.42 },
+  { year: 'May', value: 3.08 }, { year: 'Jun', value: 3.34 },
+  { year: 'Jul', value: 2.88 }, { year: 'Aug', value: 3.19 },
+  { year: 'Sep', value: 3.28 }, { year: 'Oct', value: 3.23 },
 ];
 
 // Poverty rate, March, % of population (BPS)
 export const POVERTY = [
   { year: 2021, value: 10.14 }, { year: 2022, value: 9.54 },
   { year: 2023, value: 9.36 }, { year: 2024, value: 9.03 },
-  { year: 2025, value: 8.47 },
+  { year: 2025, value: 8.47 }, { year: 2026, value: 8.07 },
 ];
 
 // Open unemployment rate (TPT), August, % of labour force (BPS)
 export const UNEMPLOYMENT = [
   { year: 2021, value: 6.49 }, { year: 2022, value: 5.86 },
   { year: 2023, value: 5.45 }, { year: 2024, value: 4.91 },
-  { year: 2025, value: 4.85 },
+  { year: 2025, value: 4.85 }, { year: 2026, value: 4.75 },
 ];
 
 // Population, millions, mid-year (BPS; 2020 is the census count)
@@ -55,12 +58,13 @@ export const POPULATION = [
   { year: 2020, value: 270.2 }, { year: 2021, value: 273.9 },
   { year: 2022, value: 275.8 }, { year: 2023, value: 278.7 },
   { year: 2024, value: 281.6 }, { year: 2025, value: 284.4 },
+  { year: 2026, value: 287.2 },
 ];
 
-// Geography: land area and population density (BPS, 2025). Kept as named
+// Geography: land area and population density (BPS, 2026). Kept as named
 // constants so the figures are defined once and reused below.
 export const LAND_AREA_KM2 = 1916907;
-export const DENSITY_PER_KM2 = 149;
+export const DENSITY_PER_KM2 = 150;
 
 // Age structure, % of population (World Bank, 2025)
 export const AGE = [
@@ -92,11 +96,13 @@ export const ISLANDS = [
   { name: 'Maluku', value: 1.2 },
 ];
 
-// GDP by sector, % of GDP (World Bank, 2024)
+// GDP by sector, % of GDP (World Bank, 2024). The four shares add to
+// 100%: the last slice is net taxes on products (taxes minus subsidies).
 export const SECTORS = [
   { name: 'Services', value: 43.8 },
   { name: 'Industry', value: 39.3 },
   { name: 'Agriculture', value: 12.6 },
+  { name: 'Net taxes on products', value: 4.3 },
 ];
 
 // GDP by expenditure, % of GDP (CIA World Factbook, 2024)
@@ -109,12 +115,12 @@ export const EXPENDITURE = [
 ];
 
 export const TRADE = {
-  exportsGoods: { value: 'US$266.3B', year: '2024', source: 'BPS' },
-  importsGoods: { value: 'US$235.2B', year: '2024', source: 'BPS' },
-  surplusGoods: { value: 'US$31.0B', year: '2024', source: 'BPS' },
-  exportsServices: { value: 'US$300.9B', year: '2024', source: 'CIA World Factbook', note: 'Goods and services together' },
-  reserves: { value: 'US$155.7B', year: 'Dec 2024', source: 'Bank Indonesia' },
-  reservesNow: { value: 'US$150.1B', year: 'Nov 2025', source: 'Bank Indonesia' },
+  exportsGoods: { value: 'US$27.59B', year: 'Sep 2026', source: 'BPS' },
+  importsGoods: { value: 'US$24.23B', year: 'Sep 2026', source: 'BPS' },
+  surplusGoods: { value: 'US$3.36B', year: 'Sep 2026', source: 'BPS' },
+  surplusCumulative: { value: 'US$10.61B', year: 'Jan–Sep 2026', source: 'BPS' },
+  reserves: { value: 'US$146.8B', year: 'Oct 2026', source: 'Bank Indonesia' },
+  reservesNow: { value: 'US$146.8B', year: 'Oct 2026', source: 'Bank Indonesia' },
 };
 
 // Main export partners, % of exports (CIA World Factbook, 2023)
@@ -126,15 +132,16 @@ export const PARTNERS = [
   { name: 'Singapore', value: 5 },
 ];
 
-// Provincial minimum wage (UMP), rupiah per month (Ministry of Manpower, 2025)
+// Provincial minimum wage (UMP), rupiah per month (Ministry of Manpower, 2026;
+// set by governor decree under PP 49/2025, effective 1 January 2026)
 export const UMP = [
-  { province: 'DKI Jakarta', wage: 5396761 },
-  { province: 'Papua', wage: 4285850 },
-  { province: 'Bali', wage: 2996560 },
-  { province: 'Banten', wage: 2905119 },
-  { province: 'East Java', wage: 2305985 },
-  { province: 'West Java', wage: 2191238 },
-  { province: 'Central Java', wage: 2169349 },
+  { province: 'DKI Jakarta', wage: 5729876 },
+  { province: 'Papua', wage: 4436283 },
+  { province: 'Bali', wage: 3207459 },
+  { province: 'Banten', wage: 3100881 },
+  { province: 'East Java', wage: 2446880 },
+  { province: 'West Java', wage: 2317601 },
+  { province: 'Central Java', wage: 2327386 },
 ];
 
 export const SOCIETY = [
@@ -142,8 +149,8 @@ export const SOCIETY = [
   { label: 'Human Development Index', value: '0.728', detail: 'High human development', year: '2023', source: 'UNDP' },
   { label: 'Adult literacy', value: '96.0%', detail: 'Ages 15 and over', year: '2020', source: 'World Bank' },
   { label: 'Fertility rate', value: '2.12', detail: 'Births per woman', year: '2024', source: 'World Bank' },
-  { label: 'Population density', value: `${DENSITY_PER_KM2}/km²`, detail: `Land area ${LAND_AREA_KM2.toLocaleString('en-US')} km²`, year: '2025', source: 'BPS' },
-  { label: 'Labour-force participation', value: '70.59%', detail: 'Share of working-age population', year: 'Aug 2025', source: 'BPS' },
+  { label: 'Population density', value: `${DENSITY_PER_KM2}/km²`, detail: `Land area ${LAND_AREA_KM2.toLocaleString('en-US')} km²`, year: '2026', source: 'BPS' },
+  { label: 'Average wage', value: 'Rp3.42M', detail: 'Average monthly wage of workers', year: 'Aug 2026', source: 'BPS' },
 ];
 
 export const SOURCES = [
