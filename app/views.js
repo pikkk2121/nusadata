@@ -106,6 +106,7 @@ export function populationView() {
   const provRows = PROVINCES.map((p) => `<tr>
     <td>${esc(p.name)}</td><td class="num">${p.pop.toFixed(2)}</td><td>${esc(p.capital)}</td></tr>`).join('');
   const islandRows = ISLANDS.map((d) => `<tr><td>${esc(d.name)}</td><td class="num">${d.value}%</td></tr>`).join('');
+  const ageList = AGE.map((d) => `<li><span class="dot" style="background:${['#0e5a52', '#d98a1f', '#7ba7a0'][AGE.indexOf(d)]}"></span>${esc(d.group)} — <strong>${d.value}%</strong></li>`).join('');
   return `
   <header class="hero"><p class="kicker">Population</p>
     <h1>287.2 million people</h1>
@@ -121,7 +122,8 @@ export function populationView() {
     `<div class="chartbox" data-chart="population"></div>
      <p class="src">Source: BPS — 2020 census, then mid-year projections.</p>`)}
   ${section('Age structure', 'Two in three Indonesians are of working age (15–64). About one in thirteen is 65 or older.',
-    `<div class="chartbox" data-chart="age"></div>
+    `<div class="duo"><div class="chartbox" data-chart="age"></div>
+     <ul class="legend">${ageList}</ul></div>
      <p class="src">Source: World Bank, 2025.</p>`)}
   ${section('Largest provinces', 'The three Javanese provinces hold 131 million people between them — more than Japan. Sort the table to explore.',
     `<div class="toggle" role="group" aria-label="Sort provinces">
@@ -179,7 +181,7 @@ export function pricesView() {
   ${section('Inflation, 2026 by month', 'Consumer-price inflation, year on year, by month. It peaked at 4.76% in February 2026, then eased to 3.23% in October.',
     `<div class="chartbox" data-chart="inflation"></div>
      <p class="src">Source: BPS.</p>`)}
-  ${section('Minimum wages, 2026', 'Provincial minimum wage (UMP), rupiah per month. Sort to see the highest and lowest.',
+  ${section('Minimum wages, 2026', 'Provincial minimum wage (UMP), rupiah per month, for all 38 provinces. Sort to see the highest and lowest.',
     `<div class="toggle" role="group" aria-label="Sort wages">
        <button type="button" data-ump="wage-desc" class="on">Highest first</button>
        <button type="button" data-ump="wage-asc">Lowest first</button>
@@ -189,7 +191,7 @@ export function pricesView() {
       <thead><tr><th>Province</th><th>UMP 2026 (Rp/month)</th></tr></thead>
       <tbody>${umpRows}</tbody>
     </table></div>
-    <p class="src">Source: Ministry of Manpower / governor decrees (PP 49/2025). UMP 2026 rose 3.5%–7.3% in the provinces shown.</p>`)}`;
+    <p class="src">Source: Ministry of Manpower / governor decrees (PP 49/2025). All 38 provinces; Aceh held its 2025 level. Lowest: West Java Rp2,317,601; highest: DKI Jakarta Rp5,729,876.</p>`)}`;
 }
 
 export function sourcesView() {

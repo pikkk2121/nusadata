@@ -133,15 +133,49 @@ export const PARTNERS = [
 ];
 
 // Provincial minimum wage (UMP), rupiah per month (Ministry of Manpower, 2026;
-// set by governor decree under PP 49/2025, effective 1 January 2026)
+// set by governor decree under PP 49/2025, effective 1 January 2026).
+// All 38 provinces, highest first. West Java (Rp2,317,601) is the lowest in
+// the country in 2026; DKI Jakarta (Rp5,729,876) the highest. Aceh held its
+// 2025 level (Rp3,685,616) after the December 2025 disaster.
 export const UMP = [
   { province: 'DKI Jakarta', wage: 5729876 },
+  { province: 'Highland Papua', wage: 4508714 },
+  { province: 'South Papua', wage: 4508100 },
   { province: 'Papua', wage: 4436283 },
+  { province: 'Central Papua', wage: 4285848 },
+  { province: 'Bangka Belitung Islands', wage: 4035000 },
+  { province: 'North Sulawesi', wage: 4002630 },
+  { province: 'South Sumatra', wage: 3942963 },
+  { province: 'South Sulawesi', wage: 3921088 },
+  { province: 'Riau Islands', wage: 3879520 },
+  { province: 'West Papua', wage: 3841000 },
+  { province: 'Riau', wage: 3780495 },
+  { province: 'North Kalimantan', wage: 3775243 },
+  { province: 'Southwest Papua', wage: 3766000 },
+  { province: 'East Kalimantan', wage: 3762431 },
+  { province: 'South Kalimantan', wage: 3725000 },
+  { province: 'Central Kalimantan', wage: 3686138 },
+  { province: 'Aceh', wage: 3685616 },
+  { province: 'North Maluku', wage: 3510240 },
+  { province: 'Jambi', wage: 3471497 },
+  { province: 'Gorontalo', wage: 3405144 },
+  { province: 'Maluku', wage: 3334490 },
+  { province: 'West Sulawesi', wage: 3315934 },
+  { province: 'Southeast Sulawesi', wage: 3306496 },
+  { province: 'North Sumatra', wage: 3228949 },
   { province: 'Bali', wage: 3207459 },
+  { province: 'West Sumatra', wage: 3182955 },
+  { province: 'Central Sulawesi', wage: 3179565 },
   { province: 'Banten', wage: 3100881 },
+  { province: 'West Kalimantan', wage: 3054552 },
+  { province: 'Lampung', wage: 3047734 },
+  { province: 'Bengkulu', wage: 2827250 },
+  { province: 'West Nusa Tenggara', wage: 2673861 },
+  { province: 'East Nusa Tenggara', wage: 2455898 },
   { province: 'East Java', wage: 2446880 },
-  { province: 'West Java', wage: 2317601 },
+  { province: 'Yogyakarta', wage: 2417495 },
   { province: 'Central Java', wage: 2327386 },
+  { province: 'West Java', wage: 2317601 },
 ];
 
 export const SOCIETY = [
