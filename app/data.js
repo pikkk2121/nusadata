@@ -17,7 +17,7 @@ export const HEADLINE = [
   { id: 'gdppc', label: 'GDP per capita', value: 'US$5,083', detail: 'Rp83.7 million per person', year: '2025', source: 'BPS' },
   { id: 'inflation', label: 'Inflation', value: '3.23%', detail: 'Consumer prices, year on year, October', year: 'Oct 2026', source: 'BPS' },
   { id: 'unemp', label: 'Unemployment', value: '4.75%', detail: 'Open unemployment rate (TPT)', year: 'Aug 2026', source: 'BPS' },
-  { id: 'poverty', label: 'Poverty rate', value: '8.07%', detail: 'About 22.9 million people', year: 'Mar 2026', source: 'BPS' },
+  { id: 'poverty', label: 'Poverty rate', value: '8.07%', detail: '22.93 million people', year: 'Mar 2026', source: 'BPS' },
   { id: 'life', label: 'Life expectancy', value: '71.3 yrs', detail: 'At birth', year: '2024', source: 'World Bank' },
 ];
 

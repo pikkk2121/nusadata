@@ -90,12 +90,12 @@ export function economyView() {
   ${section('What GDP is spent on', 'Household consumption is more than half of GDP; investment is close to a third.',
     `<div class="tablewrap"><table class="data"><thead><tr><th>Component</th><th>Share of GDP</th></tr></thead><tbody>${expRows}</tbody></table></div>
      <p class="src">Source: CIA World Factbook, 2024.</p>`)}
-  ${section('Trade', 'Indonesia has run a goods trade surplus every month since May 2020 — 77 straight months to September 2026. The cumulative surplus for January–September 2026 was US$10.61 billion.',
+  ${section('Trade', 'Indonesia has run a goods trade surplus every month since May 2020 — 77 straight months to September 2026. The cumulative surplus for January–September 2026 was US$10.61 billion: a US$34.21 billion non-oil & gas surplus partly offset by a US$23.60 billion oil & gas deficit.',
     `<div class="grid">
       ${card({ label: 'Exports (goods)', value: TRADE.exportsGoods.value, detail: 'Merchandise exports, September', year: TRADE.exportsGoods.year, source: TRADE.exportsGoods.source })}
       ${card({ label: 'Imports (goods)', value: TRADE.importsGoods.value, detail: 'Merchandise imports, September', year: TRADE.importsGoods.year, source: TRADE.importsGoods.source })}
       ${card({ label: 'Goods trade surplus', value: TRADE.surplusGoods.value, detail: 'Exports minus imports, September', year: TRADE.surplusGoods.year, source: TRADE.surplusGoods.source })}
-      ${card({ label: 'Foreign-exchange reserves', value: TRADE.reserves.value, detail: '5.3 months of imports', year: TRADE.reserves.year, source: TRADE.reserves.source })}
+      ${card({ label: 'Foreign-exchange reserves', value: TRADE.reserves.value, detail: '5.3 months of imports (BI’s measure)', year: TRADE.reserves.year, source: TRADE.reserves.source })}
     </div>
     <h3>Main export partners</h3>
     <div class="chartbox" data-chart="partners"></div>
@@ -151,7 +151,7 @@ export function labourView() {
     ${card({ label: 'Unemployment', value: '4.75%', detail: '7.38 million people unemployed', year: 'Aug 2026', source: 'BPS' })}
     ${card({ label: 'Average wage', value: 'Rp3.42M', detail: 'Average monthly wage of workers', year: 'Aug 2026', source: 'BPS' })}
     ${card({ label: 'Labour force', value: '155.37M', detail: 'People working or looking for work', year: 'Aug 2026', source: 'BPS' })}
-    ${card({ label: 'Poverty rate', value: '8.07%', detail: 'About 22.9 million people', year: 'Mar 2026', source: 'BPS' })}
+    ${card({ label: 'Poverty rate', value: '8.07%', detail: '22.93 million people', year: 'Mar 2026', source: 'BPS' })}
   </div>
   ${section('Unemployment, 2021–2026', 'Open unemployment rate, August, percent of the labour force. It has fallen every year in this series.',
     `<div class="chartbox" data-chart="unemployment"></div>
@@ -174,7 +174,7 @@ export function pricesView() {
   </header>
   <div class="grid">
     ${card({ label: 'Inflation', value: '3.23%', detail: 'October year on year', year: 'Oct 2026', source: 'BPS' })}
-    ${card({ label: 'Policy rate (BI-Rate)', value: '6.00%', detail: 'Set 17–18 November 2026', year: 'Nov 2026', source: 'Bank Indonesia' })}
+    ${card({ label: 'Policy rate (BI-Rate)', value: '6.00%', detail: 'Raised 25 bps from 5.75%, 17–18 Nov 2026', year: 'Nov 2026', source: 'Bank Indonesia' })}
     ${card({ label: 'Highest minimum wage', value: 'Rp5.73M', detail: 'DKI Jakarta, per month', year: '2026', source: 'Ministry of Manpower' })}
     ${card({ label: 'Lowest minimum wage', value: 'Rp2.32M', detail: 'West Java, per month', year: '2026', source: 'Ministry of Manpower' })}
   </div>
@@ -207,10 +207,11 @@ export function sourcesView() {
     <ul class="notes">
       <li><strong>Population.</strong> BPS mid-year projections; 2020 is the census count (270.2 million). The civil registry (Dukcapil) counts 290.1 million at 30 June 2026 — a different measure, from registrations rather than projections — so this site uses the BPS series throughout.</li>
       <li><strong>Unemployment.</strong> BPS open unemployment rate (TPT). The World Bank's modelled ILO estimate uses a different definition and is not mixed in.</li>
-      <li><strong>Poverty.</strong> BPS March series, the national poverty line. Extreme poverty is the share below the extreme line.</li>
+      <li><strong>Poverty.</strong> BPS March series, the national poverty line. The March 2026 count (22.93 million, 8.07%) rests on the March 2026 SUSENAS population of about 284 million — the population implied by BPS's own two figures — not on the 287.2 million mid-year projection shown as the headline population, so 8.07% × 287.2M (≈23.2M) is not the March count. Extreme poverty is the share below the extreme line.</li>
       <li><strong>Inflation.</strong> Year-on-year consumer-price inflation, as BPS publishes it each month; the chart shows January–October 2026.</li>
       <li><strong>GDP.</strong> Nominal GDP in rupiah is BPS; the US-dollar figure uses the IMF/BPS conversion. GDP (PPP) is the World Bank's 2024 estimate. Quarterly growth is year on year.</li>
-      <li><strong>Trade.</strong> Merchandise (goods) exports, imports and surplus are the September 2026 monthly figures from BPS; the cumulative surplus covers January–September 2026.</li>
+      <li><strong>Trade.</strong> Merchandise (goods) exports, imports and surplus are the September 2026 monthly figures from BPS; the cumulative surplus covers January–September 2026. BPS's published cumulative surplus is US$10.61 billion; the rounded cumulative export (US$221.23B) minus import (US$210.63B) figures give US$10.60B — the US$0.01B gap is rounding in BPS's published totals.</li>
+      <li><strong>Reserves.</strong> Bank Indonesia's own measure: US$146.8 billion at end-October 2026 equals 5.3 months of imports, or 5.2 months of imports and servicing government external debt (BI, 6 November 2026). BI divides reserves by average monthly imports, not by one month's goods imports — US$146.8B ÷ September 2026 goods imports (US$24.23B) ≈ 6.1 months is a different calculation.</li>
     </ul>
   </section>
   <p class="fine">NusaData is an independent site. It is not affiliated with BPS, the World Bank, the IMF, Bank Indonesia or any other source named here, and it copies none of their branding.</p>`;
